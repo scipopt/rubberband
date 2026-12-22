@@ -253,7 +253,7 @@ class AnalyzeExternalView(BaseHandler):
                 logger.error(
                     "LogAnalyzer upload response body: %s", e.response.body[:1000]
                 )
-            raise HTTPError(502, reason="Could not reach LogAnalyzer: " + e)
+            raise HTTPError(502, reason="Could not reach LogAnalyzer: " + str(e))
 
         try:
             payload = json.loads(response.body)
