@@ -77,7 +77,11 @@ class UploadEndpoint(BaseHandler):
                     )
                 )
             else:
-                url = self.application.base_url + result.getUrl()
+                url = result.getUrl()
+                if url:
+                    url = self.application.base_url + url
+                else:
+                    url = "unknown"
                 response.append(
                     make_response(result.status, url, basename=result.basename)
                 )
@@ -122,7 +126,11 @@ def import_files(paths, tags, user, url_base, expirationdate=None):
                 )
             )
         else:
-            url = url_base + result.getUrl()
+            url = result.getUrl()
+            if url:
+                url = url_base + url
+            else:
+                url = "unknown"
             response.append(
                 make_response(result.status, url=url, basename=result.basename)
             )
